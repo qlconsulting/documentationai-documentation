@@ -1,0 +1,160 @@
+---
+title: Integrations
+description: How to connect Qlconsulting with external tools, set up webhooks, and leverage APIs for seamless workflows.
+---
+
+## Overview
+
+Qlconsulting supports seamless integrations with popular third-party tools to enhance your workflows. Connect to automation platforms, communication apps, and data services to automate tasks, sync data, and receive real-time updates. This guide covers third-party connections, webhook setup, data import/export, API usage, and client portal access.
+
+<Callout kind="info">
+  All integrations require an active Qlconsulting account. Generate your `{API_KEY}` from the dashboard settings first.
+</Callout>
+
+## Third-Party App Connections
+
+Qlconsulting integrates natively with several popular services. Use the dashboard to enable connections quickly.
+
+<Columns cols={3}>
+  <Card title="Zapier" icon="zap" href="https://zapier.com/apps/qlconsulting/integrations">
+    Automate workflows between Qlconsulting and 5000+ apps. No code required.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="/dashboard/integrations/slack">
+    Receive project notifications directly in your Slack channels.
+  </Card>
+  <Card title="Google Workspace" icon="chrome" href="/dashboard/integrations/google">
+    Sync calendars, docs, and sheets for team collaboration.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Set up webhooks to receive real-time events from Qlconsulting, such as project updates or client interactions.
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    Navigate to Dashboard > Integrations > Webhooks. Click "Create Webhook" and select events like `project.updated` or `client.new`.
+  </Step>
+  <Step title="Configure Payload" icon="settings">
+    Choose JSON format and add optional filters. Copy the generated URL, e.g., `https://hooks.example.com/ql-webhook`.
+  </Step>
+  <Step title="Verify Endpoint" icon="check-circle">
+    Test the webhook using the built-in sender. Monitor incoming payloads in your server logs.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/ql-webhook', (req, res) => {
+    console.log('Event:', req.body.event);
+    console.log('Data:', req.body.data);
+    res.status(200).send('OK');
+  });
+
+  app.listen(3000);
+  ```
+  ```python
+  from flask import Flask, request
+
+  app = Flask(__name__)
+
+  @app.route('/ql-webhook', methods=['POST'])
+  def webhook():
+      data = request.json
+      print(f"Event: {data['event']}")
+      print(f"Data: {data['data']}")
+      return 'OK', 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+## Data Import and Export
+
+Import client data from CSV files or export reports to various formats.
+
+<Tabs>
+  <Tab title="Import CSV" icon="upload">
+    <Steps>
+      <Step title="Prepare File">
+        Ensure CSV has columns: `client_name`, `email`, `project_status`.
+      </Step>
+      <Step title="Upload">
+        Go to Dashboard > Data > Import. Select file and map columns.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Export JSON" icon="download">
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.example.com/v1/export/projects \
+         -o projects.json
+    ```
+  </Tab>
+</Tabs>
+
+## API Overview
+
+Qlconsulting's REST API enables programmatic access. Base URL: `https://api.example.com/v1`.
+
+<ParamField path="projects" param-type="GET" required="true">
+  Retrieve all projects. Returns array of project objects.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X GET https://api.example.com/v1/projects \
+       -H "Authorization: Bearer YOUR_API_KEY"
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/projects', {
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+  });
+  const projects = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "projects": [
+      {
+        "id": "proj_123",
+        "name": "Strategy Session",
+        "status": "active",
+        "client_id": "client_456"
+      }
+    ]
+  }
+  ```
+</Response>
+
+## Client Portal Access
+
+Share secure access with clients via the portal.
+
+<Board title="Integration Status">
+  <BoardColumn title="Active" color="2" icon="check-circle">
+    <BoardCard title="Zapier" description="Workflows running" icon="zap" />
+    <BoardCard title="Slack Notifications" description="Daily updates enabled" icon="message-circle" />
+  </BoardColumn>
+  <BoardColumn title="Pending" color="1" icon="loader">
+    <BoardCard title="Google Sheets Sync" description="Awaiting OAuth" icon="file-spreadsheet" dueDate="2025-01-15" />
+  </BoardColumn>
+  <BoardColumn title="Setup Required" color="0" icon="circle-dot">
+    <BoardCard title="HubSpot CRM" description="Connect via API key" icon="users" />
+  </BoardColumn>
+</Board>
+
+<Callout kind="tip">
+  Monitor integration health in the dashboard. Use webhooks for proactive alerts on failures.
+</Callout>

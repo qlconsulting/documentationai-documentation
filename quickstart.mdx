@@ -1,0 +1,165 @@
+---
+title: Quickstart
+description: Guide users through account setup, creating their first documentation space, and basic organization in under 5 minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before starting, ensure you have:
+- A valid email address for account creation
+- A modern web browser like Chrome or Firefox
+
+</Callout>
+
+## Create Your Account
+
+Sign up at `https://qlconsulting.com/signup` to get started. The process takes under 2 minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the signup page and enter your email and password.
+    
+    No credit card required for the free tier.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from `noreply@qlconsulting.com`.
+    
+    Click the link to activate your account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to `https://qlconsulting.com/login` and sign in with your credentials.
+  </Step>
+</Steps>
+
+## Set Up Your First Project
+
+Once logged in, create a documentation space for your project.
+
+<Steps>
+  <Step title="Create Space" icon="plus">
+    Click **New Space** in the dashboard.
+    
+    Enter a name like `My Project Docs` and select a template (e.g., "Starter").
+  </Step>
+  <Step title="Add Documents" icon="file-text">
+    Navigate to your new space.
+    
+    Use **New Doc** to create pages. Start with `introduction.mdx`.
+  </Step>
+</Steps>
+
+## Add and Organize Documents
+
+Organize your docs with folders and a sidebar navigation.
+
+```markdown
+# Example: introduction.mdx
+
+## Overview
+
+Welcome to your docs.
+
+<Callout kind="tip">
+  Customize this template.
+</Callout>
+```
+
+<CodeGroup tabs="CLI,Web">
+```bash
+# Install CLI (optional)
+npm install -g @qlconsulting/cli
+
+qlconsulting init my-project
+qlconsulting add doc introduction.mdx
+```
+```javascript
+// Web UI equivalent
+// 1. Click New Doc
+// 2. Paste markdown
+// 3. Save and publish
+```
+</CodeGroup>
+
+<Tabs>
+  <Tab title="Folder Structure" icon="folder">
+    Use drag-and-drop to nest docs:
+    
+    - `docs/`
+      - `introduction.mdx`
+      - `quickstart.mdx`
+      - `api/`
+        - `endpoints.mdx`
+  </Tab>
+  <Tab title="Search and Tags" icon="search">
+    Add tags to docs for quick filtering.
+    
+    Example: `tags: ["api", "guide"]`
+  </Tab>
+</Tabs>
+
+## Invite Collaborators
+
+Share your space with team members.
+
+<ParamField path="email" param-type="string" required="true">
+  Collaborator email address.
+</ParamField>
+
+<ParamField path="role" param-type="string" required="false">
+  Options: `editor`, `viewer`.
+</ParamField>
+
+```javascript
+// Example invite via dashboard or API
+POST https://api.qlconsulting.com/v1/spaces/{spaceId}/invites
+{
+  "email": "team@company.com",
+  "role": "editor"
+}
+```
+
+## Basic Interface Tour
+
+<Board title="Documentation Workflow">
+  <BoardColumn title="Draft" color="0" icon="edit-3">
+    <BoardCard title="Write docs" description="Edit in real-time Markdown" icon="pen-tool" />
+    <BoardCard title="Preview changes" />
+  </BoardColumn>
+  <BoardColumn title="Review" color="1" icon="eye">
+    <BoardCard title="Collaborate" description="Share previews" icon="users" dueDate="2025-01-15" />
+  </BoardColumn>
+  <BoardColumn title="Publish" color="2" icon="globe">
+    <BoardCard title="Deploy site" description="Custom domain support" icon="rocket" createdAt="2025-01-10" />
+  </BoardColumn>
+</Board>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Advanced Customization" icon="settings" href="/configuration">
+    Configure themes, SEO, and integrations.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Automate with our REST API.
+  </Card>
+  <Card title="Collaboration Guide" icon="users" href="/guides">
+    Best practices for teams.
+  </Card>
+  <Card title="Troubleshooting" icon="help-circle" href="/faq">
+    Common issues and solutions.
+  </Card>
+</Columns>
+
+<Expandable title="Pro Tip: Keyboard Shortcuts" default-open="false">
+
+- `Cmd/Ctrl + K`: Quick search
+- `Cmd/Ctrl + S`: Save doc
+- `Cmd/Ctrl + /`: Toggle preview
+
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! Your first documentation space is live. Explore the dashboard to publish.
+</Callout>

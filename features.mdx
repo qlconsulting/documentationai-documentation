@@ -1,0 +1,140 @@
+---
+title: Features
+description: Detailed walkthrough of core capabilities, use cases for project documentation, and best practices for teams.
+---
+
+## Overview
+
+Qlconsulting provides a comprehensive platform for managing project documentation. You can organize content hierarchically, collaborate in real-time, track changes with version control, search efficiently, and customize your workspace. These features help teams maintain clear, up-to-date docs for software projects, marketing strategies, or any collaborative effort.
+
+<Columns cols={2}>
+  <Card title="Organize" icon="folder" href="/features/organization">
+    Structure docs with folders, tags, and hierarchies for easy navigation.
+  </Card>
+  <Card title="Collaborate" icon="users" href="/features/collaboration">
+    Edit together with comments and real-time updates.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/features/version-control">
+    Track changes and revert with integrated Git-like history.
+  </Card>
+  <Card title="Search" icon="search" href="/features/search">
+    Find content quickly with full-text search and filters.
+  </Card>
+</Columns>
+
+## Documentation Organization
+
+Organize your project docs using nested folders and tags. Create sections for API references, user guides, and deployment instructions.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Use drag-and-drop to nest pages. For example, structure a project as:
+
+    ```
+    /project-docs
+      /api
+        endpoints.mdx
+      /guides
+        quickstart.mdx
+    ```
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Assign tags like `api`, `internal`, or `draft` for quick grouping.
+
+    <Callout kind="tip">
+      Combine folders and tags for hybrid organization.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Collaboration and Editing
+
+Invite team members to edit docs simultaneously. Use `@mentions` to notify contributors and resolve comments inline.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Share a link or add emails via the team settings.
+  </Step>
+  <Step title="Real-Time Edits" icon="edit-3">
+    See changes live as others type.
+  </Step>
+  <Step title="Review Comments" icon="message-circle">
+    Discuss and approve suggestions before publishing.
+  </Step>
+</Steps>
+
+## Version Control
+
+Maintain history without external tools. Each edit creates a commit you can browse, compare, or restore.
+
+```javascript
+// Example: Revert to previous version via API
+const response = await fetch('https://api.example.com/docs/project/revert', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ versionId: 'abc123' })
+});
+```
+
+<CodeGroup tabs="REST,CLI">
+  ```javascript
+  // REST API example
+  await fetch('https://api.example.com/docs/revert', {
+    method: 'POST',
+    body: JSON.stringify({ docId: 'project-guide' })
+  });
+  ```
+  ```bash
+  # CLI command
+  qlconsulting docs revert project-guide --version v1.2
+  ```
+</CodeGroup>
+
+## Search and Filtering
+
+Search across all docs with advanced filters for tags, authors, or dates. Results highlight matches for quick scanning.
+
+| Filter Type | Example Query | Use Case |
+|-------------|---------------|----------|
+| Tags       | `@api`       | Find API docs |
+| Author     | `from:alice` | Team contributions |
+| Date       | `since:2024` | Recent changes |
+
+## Customization Options
+
+Tailor your space with themes, custom domains, and layouts.
+
+<Expandable title="Advanced Customizations" default-open="false">
+  Inject custom CSS or JavaScript via settings.
+
+  ```css
+  /* Custom theme example */
+  .doc-header {
+    background-color: #467ec0;
+    color: white;
+  }
+  ```
+
+  Set a custom domain like `docs.yourproject.com`.
+</Expandable>
+
+## Best Practices
+
+<Board title="Documentation Workflow">
+  <BoardColumn title="Planning" color="0" icon="calendar">
+    <BoardCard title="Outline Structure" description="Plan folders and pages" dueDate="2024-12-01" />
+    <BoardCard title="Assign Tags" icon="tag" />
+  </BoardColumn>
+  <BoardColumn title="Drafting" color="1" icon="edit">
+    <BoardCard title="Collaborate Live" description="Invite reviewers early" author="Team Lead" />
+  </BoardColumn>
+  <BoardColumn title="Review" color="2" icon="check-circle">
+    <BoardCard title="Version & Publish" createdAt="2024-12-15" />
+  </BoardColumn>
+</Board>
+
+<Callout kind="success">
+  Regularly review versions and archive old docs to keep your space clean.
+</Callout>
+
+Integrate Qlconsulting into your workflow for purposeful documentation that scales with your projects. Explore [quickstart](/quickstart) for hands-on setup.
